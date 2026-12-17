@@ -61,36 +61,3 @@ export function BoostIcon({ boost }: { boost: BoostKey }) {
   const { strokeWidth, paths } = BOOST_PATHS[boost]
   return <Icon strokeWidth={strokeWidth}>{paths}</Icon>
 }
-
-export function CheckIcon() {
-  return (
-    <Icon strokeWidth={2.6}>
-      <path d="M5 12.5l4.5 4.5L19 7.5" />
-    </Icon>
-  )
-}
-
-export function UndoIcon() {
-  return (
-    <Icon strokeWidth={2.3}>
-      <path d="M9 14L4 9l5-5" />
-      <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
-    </Icon>
-  )
-}
-
-export function PlusIcon() {
-  return (
-    <Icon strokeWidth={2.6}>
-      <path d="M12 5v14M5 12h14" />
-    </Icon>
-  )
-}
-
-export function CloseIcon() {
-  return (
-    <Icon strokeWidth={3}>
-      <path d="M6 6l12 12M18 6L6 18" />
-    </Icon>
-  )
-}

@@ -10,10 +10,10 @@ export const BOOSTS: Boost[] = [
 export const COUNTED_BOOSTS = BOOSTS.filter((boost) => boost.counts)
 
 /**
- * The board a fresh browser starts with: each manager and the boosts they've already used.
- * Once someone edits the board, their copy is saved in the browser and this is ignored.
+ * The board everyone sees: each manager and the boosts they've already used.
+ * The page is read-only, so this is the only place the board changes. Update UPDATED below too.
  */
-export const STARTING_MANAGERS: Record<string, BoostKey[]> = {
+export const MANAGERS: Record<string, BoostKey[]> = {
   Ben: [],
   Brodie: [],
   Chetan: [],
@@ -30,5 +30,5 @@ export const STARTING_MANAGERS: Record<string, BoostKey[]> = {
   Zach: [],
 }
 
-/** Dec 16, 2026, local time. */
-export const STARTING_UPDATED = new Date(2026, 11, 16, 12).toISOString()
+/** When the board was last changed, shown as "Updated". Months count from 0, so this is Dec 16, 2026. */
+export const UPDATED = new Date(2026, 11, 16, 12).toISOString()

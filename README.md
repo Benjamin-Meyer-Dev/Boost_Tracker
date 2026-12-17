@@ -6,8 +6,7 @@ A scoreboard for our fantasy football league's boosts. It shows which managers s
 
 - One row per manager, in alphabetical order, with a coin for each boost: **Ready** or **Used**.
 - The big number counts the Insurance Policy, Shield and Steal boosts still in play. **All In is greyed out and not counted**, because it can't be played in the playoffs.
-- **Edit board** lets you tap coins to mark them used, add or remove managers, and undo. Esc finishes editing and Ctrl+Z undoes.
-- Changes are saved in the browser you make them in, along with the date the board was last updated.
+- The page is read-only. The board, and the date it was last updated, come from [`src/data/boosts.ts`](src/data/boosts.ts).
 
 Built with React 19, TypeScript and Vite.
 
@@ -32,29 +31,26 @@ Then open the address it prints (usually http://localhost:5173).
 
 The build uses relative paths, so `dist/` works from any folder or from GitHub Pages.
 
-## Changing the starting board
+## Updating the board
 
-The managers and the boosts they had used when the board was set up live in [`src/data/boosts.ts`](src/data/boosts.ts). A browser only uses that list until someone edits the board, after which it keeps its own saved copy. To start over in a browser, clear the site's data (or run `localStorage.removeItem('boost-tracker:v1')` in the dev tools console) and reload.
+The board can't be changed from the page. To mark a boost used, or to add or remove a manager, edit `MANAGERS` in [`src/data/boosts.ts`](src/data/boosts.ts), set `UPDATED` to today's date, and push to `main`. The deploy workflow runs the tests and publishes the new board.
 
 ## How it's put together
 
 ```
 src/
-  App.tsx              Page layout, edit mode, messages and keyboard shortcuts
-  data/boosts.ts       The four boosts and the starting board
-  lib/board.ts         Pure board logic: toggle, add, remove, counts, validation
+  App.tsx              Page layout
+  data/boosts.ts       The four boosts, the managers and the boosts they've used
+  lib/board.ts         Pure board logic: builds the board and counts boosts left
   lib/board.test.ts    Unit tests for the board logic
-  lib/storage.ts       Saving and loading the board and undo history (localStorage)
-  hooks/useBoard.ts    Reducer that applies changes, keeps undo history and saves
   components/
-    Header.tsx         Title, last-updated date, total and Edit board button
+    Header.tsx         Title, last-updated date and total
     TickMarks.tsx      The chalk hash marks
     BoardTable.tsx     Column headers with counts, and the rows
     ManagerRow.tsx     A manager's name, boosts left and coins
     BoostSlot.tsx      One coin and its Ready / Used / Unused label
-    EditDock.tsx       The editing bar: add manager, undo, done
-    Icons.tsx          The boost and button icons
+    Icons.tsx          The boost icons
   index.css            All styles, plus the self-hosted Big Shoulders Display and Barlow fonts
 ```
 
-The board logic in `lib/board.ts` has no React in it, so it's easy to test. Every change goes through the reducer in `useBoard`, which keeps the last 50 versions for undo and saves after each change.
+The board logic in `lib/board.ts` has no React in it, so it's easy to test. Nothing is saved in the browser: every visitor sees the board in `data/boosts.ts`.

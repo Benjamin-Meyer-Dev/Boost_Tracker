@@ -1,20 +1,15 @@
 import { BOOSTS } from '../data/boosts'
 import type { BoardStats } from '../lib/board'
-import type { Board, BoostKey } from '../types'
+import type { Board } from '../types'
 import { BoostIcon } from './Icons'
-import { ManagerRow, type Pop } from './ManagerRow'
+import { ManagerRow } from './ManagerRow'
 
 interface BoardTableProps {
   board: Board
   stats: BoardStats
-  editing: boolean
-  pop: Pop | null
-  freshName: string | null
-  onToggle: (name: string, key: BoostKey) => void
-  onRemove: (name: string, index: number) => void
 }
 
-export function BoardTable({ board, stats, editing, pop, freshName, onToggle, onRemove }: BoardTableProps) {
+export function BoardTable({ board, stats }: BoardTableProps) {
   return (
     <table className="board">
       <caption className="sr-only">
@@ -42,7 +37,7 @@ export function BoardTable({ board, stats, editing, pop, freshName, onToggle, on
                 <span className="h-count">
                   {boost.counts
                     ? `${stats.left[boost.key]} left`
-                    : `${stats.used[boost.key]} used \u00b7 no use in playoffs`}
+                    : `${stats.used[boost.key]} used · no use in playoffs`}
                 </span>
               </div>
             </th>
@@ -54,22 +49,11 @@ export function BoardTable({ board, stats, editing, pop, freshName, onToggle, on
         {board.managers.length === 0 ? (
           <tr>
             <td colSpan={BOOSTS.length + 1} className="empty">
-              No managers on the board. {editing ? 'Add one below.' : 'Tap Edit board to add some.'}
+              No managers on the board.
             </td>
           </tr>
         ) : (
-          board.managers.map((manager, index) => (
-            <ManagerRow
-              key={manager.name}
-              manager={manager}
-              index={index}
-              editing={editing}
-              fresh={manager.name === freshName}
-              pop={pop}
-              onToggle={onToggle}
-              onRemove={onRemove}
-            />
-          ))
+          board.managers.map((manager) => <ManagerRow key={manager.name} manager={manager} />)
         )}
       </tbody>
     </table>
