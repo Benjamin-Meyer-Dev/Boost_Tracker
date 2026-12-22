@@ -211,11 +211,14 @@ th.off .h-label {
 }
 /* All In's column gets extra width here so its note fits on one line. Below this it's just the count. */
 @media (min-width: 880px) {
+  .board col.w-name {
+    width: 24%;
+  }
   .board col.w-boost {
     width: 17%;
   }
   .board col.w-boost:last-child {
-    width: 21%;
+    width: 25%;
   }
   th.off .h-count {
     font-size: 14px;
@@ -247,11 +250,6 @@ th.off .h-label {
   text-align: left;
   padding-left: 14px;
 }
-.who {
-  display: flex;
-  align-items: baseline;
-  gap: 7px;
-}
 .nm {
   display: block;
   overflow: hidden;
@@ -262,6 +260,7 @@ th.off .h-label {
   color: var(--chalk);
 }
 .handle {
+  display: block;
   font: 400 13px/1.2 var(--body);
   color: var(--muted);
   white-space: nowrap;
@@ -346,17 +345,6 @@ th.off .h-label {
 }
 .off .used .state {
   color: var(--muted);
-}
-
-/* The longest handle doesn't fit beside its name below this width, so handles go underneath. */
-@media (max-width: 820px) {
-  .who {
-    flex-direction: column;
-    gap: 0;
-  }
-  .nm {
-    max-width: 100%;
-  }
 }
 
 /* ---------- Phones ---------- */
