@@ -9,8 +9,11 @@ export function ManagerRow({ manager }: { manager: Manager }) {
   return (
     <tr>
       <th scope="row" className="c-name">
-        <span className="nm" title={manager.name}>
-          {manager.name}
+        <span className="who">
+          <span className="nm" title={manager.name}>
+            {manager.name}
+          </span>
+          <span className="handle">{manager.handle}</span>
         </span>
         <span className="nleft">
           {left} of {COUNTED_BOOSTS.length} left

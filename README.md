@@ -40,14 +40,14 @@ The board can't be changed from the page. To mark a boost used, or to add or rem
 ```
 src/
   App.tsx              Page layout
-  data/boosts.ts       The four boosts, the managers and the boosts they've used
+  data/boosts.ts       The four boosts, the managers, their handles and the boosts they've used
   lib/board.ts         Pure board logic: builds the board and counts boosts left
   lib/board.test.ts    Unit tests for the board logic
   components/
     Header.tsx         Title, last-updated date and total
     TickMarks.tsx      The chalk hash marks
     BoardTable.tsx     Column headers with counts, and the rows
-    ManagerRow.tsx     A manager's name, boosts left and coins
+    ManagerRow.tsx     A manager's name, handle, boosts left and coins
     BoostSlot.tsx      One coin and its Ready / Used / Unused label
     Icons.tsx          The boost icons
   index.css            All styles, plus the self-hosted Big Shoulders Display and Barlow fonts

@@ -1,9 +1,9 @@
 import { BOOSTS, COUNTED_BOOSTS, MANAGERS, UPDATED } from '../data/boosts'
 import type { Board, BoostKey, Manager, UsedBoosts } from '../types'
 
-export function makeManager(name: string, usedKeys: BoostKey[] = []): Manager {
+export function makeManager(name: string, usedKeys: BoostKey[] = [], handle = ''): Manager {
   const used = Object.fromEntries(BOOSTS.map((b) => [b.key, usedKeys.includes(b.key)])) as UsedBoosts
-  return { name, used }
+  return { name, handle, used }
 }
 
 function byName(a: Manager, b: Manager) {
@@ -12,7 +12,7 @@ function byName(a: Manager, b: Manager) {
 
 /** The board from src/data/boosts.ts, with managers in alphabetical order. */
 export function buildBoard(): Board {
-  const managers = Object.entries(MANAGERS).map(([name, used]) => makeManager(name, used))
+  const managers = Object.entries(MANAGERS).map(([name, { handle, used }]) => makeManager(name, used, handle))
   return { managers: managers.sort(byName), updated: UPDATED }
 }
 

@@ -35,9 +35,13 @@ export function BoardTable({ board, stats }: BoardTableProps) {
                 </span>
                 <span className="h-label">{boost.label}</span>
                 <span className="h-count">
-                  {boost.counts
-                    ? `${stats.left[boost.key]} left`
-                    : `${stats.used[boost.key]} used · no use in playoffs`}
+                  {boost.counts ? (
+                    `${stats.left[boost.key]} left`
+                  ) : (
+                    <>
+                      {stats.used[boost.key]} used<span className="h-note"> · no use in playoffs</span>
+                    </>
+                  )}
                 </span>
               </div>
             </th>

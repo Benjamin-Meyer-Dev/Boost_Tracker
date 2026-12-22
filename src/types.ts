@@ -11,6 +11,7 @@ export type UsedBoosts = Record<BoostKey, boolean>
 
 export interface Manager {
   name: string
+  handle: string
   used: UsedBoosts
 }
 
