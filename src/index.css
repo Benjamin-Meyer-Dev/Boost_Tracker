@@ -267,6 +267,7 @@ th.off .h-label {
 }
 .nleft {
   display: block;
+  margin-top: 4px;
   font: 500 14px/1.2 var(--body);
   color: var(--muted);
   white-space: nowrap;
